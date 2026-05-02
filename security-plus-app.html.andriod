@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Security+ Practice App</title>
+  <style>
+    body { font-family: Arial; padding: 20px; background: #f5f5f5; }
+    .card { background: white; padding: 20px; border-radius: 10px; }
+    button { margin-top: 10px; padding: 10px; width: 100%; }
+    .correct { color: green; }
+    .wrong { color: red; }
+  </style>
+</head>
+
+<body>
+
+<div class="card">
+  <h2 id="question"></h2>
+  <div id="answers"></div>
+  <p id="feedback"></p>
+  <button onclick="nextQuestion()">Next Question</button>
+</div>
+
+<script>
+const questions = [
+{
+q: "A company has guards, vestibule, RFID doors. Which control types? (Select TWO)",
+answers: ["Preventive", "Deterrent", "Corrective", "Physical"],
+correct: [0,3],
+explanation: "Physical because of guards and doors. Preventive because they stop unauthorized access.",
+wrong: {
+1: "Deterrent discourages but doesn’t actively block like these controls.",
+2: "Corrective happens AFTER an incident."
+}
+},
+
+{
+q: "Admin checks logs after attack. What control?",
+answers: ["Operational", "Technical", "Detective", "Operational"],
+correct: [2],
+explanation: "Detective controls identify incidents after they happen.",
+wrong: {
+0: "Operational is day-to-day process.",
+1: "Technical is tools like firewalls.",
+3: "Duplicate option."
+}
+},
+
+{
+q: "Which control prevents threats before they happen?",
+answers: ["Preventive", "Compensating", "Deterrent", "Corrective"],
+correct: [0],
+explanation: "Preventive controls stop attacks before they occur.",
+wrong: {
+1: "Compensating replaces a missing control.",
+2: "Deterrent only discourages.",
+3: "Corrective fixes after damage."
+}
+},
+
+{
+q: "Applying Windows updates immediately is what control?",
+answers: ["Preventive", "Compensating", "Deterrent", "Corrective"],
+correct: [0],
+explanation: "Patching prevents vulnerabilities from being exploited.",
+wrong: {
+1: "Not replacing anything.",
+2: "Doesn’t just scare attackers.",
+3: "Not fixing after attack."
+}
+},
+
+{
+q: "Which control establishes policies and guidelines?",
+answers: ["Technical", "Managerial", "Operational", "Physical"],
+correct: [1],
+explanation: "Managerial controls define policies and oversight.",
+wrong: {
+0: "Technical = systems/tools.",
+2: "Operational = daily execution.",
+3: "Physical = tangible security."
+}
+}
+];
+
+let current = 0;
+
+function loadQuestion() {
+  const q = questions[current];
+  document.getElementById("question").innerText = q.q;
+  const answersDiv = document.getElementById("answers");
+  answersDiv.innerHTML = "";
+
+  q.answers.forEach((a, i) => {
+    const btn = document.createElement("button");
+    btn.innerText = a;
+    btn.onclick = () => checkAnswer(i);
+    answersDiv.appendChild(btn);
+  });
+
+  document.getElementById("feedback").innerText = "";
+}
+
+function checkAnswer(i) {
+  const q = questions[current];
+  let feedback = "";
+
+  if (q.correct.includes(i)) {
+    feedback += "✅ Correct!\n" + q.explanation;
+  } else {
+    feedback += "❌ Wrong.\n" + q.explanation;
+    if (q.wrong[i]) {
+      feedback += "\n\nWhy not this option:\n" + q.wrong[i];
+    }
+  }
+
+  document.getElementById("feedback").innerText = feedback;
+}
+
+function nextQuestion() {
+  current = (current + 1) % questions.length;
+  loadQuestion();
+}
+
+loadQuestion();
+</script>
+
+</body>
+</html>
